@@ -1,0 +1,48 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Initial data
+        Book[] books = {
+            new Book("Harry Potter", "J.K. Rowling", "Fantasy"),
+            new Book("Atomic Habits", "James Clear", "Self-help"),
+            new Book("The Alchemist", "Paulo Coelho", "Fiction"),
+            new Book("Dune", "Frank Herbert", "Sci-Fi"),
+            new Book("Inferno", "Dan Brown", "Mystery")
+        };
+
+        System.out.println("BEFORE SORTING");
+        for (Book b : books)
+            System.out.println(b);
+
+        // Sort using Merge Sort
+        MergeSort.mergeSort(books, 0, books.length - 1);
+
+        System.out.println("\nAFTER SORTING (A → Z)");
+        for (Book b : books)
+            System.out.println(b);
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a book title to search: ");
+        String target = sc.nextLine();
+
+        // Binary Search
+        int binaryIndex = Search.binarySearch(books, target);
+
+        // Linear Search
+        int linearIndex = Search.linearSearch(books, target);
+
+        System.out.println("SEARCH RESULTS AFTER SORTING");
+
+        if (binaryIndex != -1)
+            System.out.println("Binary Search: FOUND at index " + binaryIndex);
+        else
+            System.out.println("Binary Search: NOT FOUND");
+
+        if (linearIndex != -1)
+            System.out.println("Linear Search: FOUND at index " + linearIndex);
+        else
+            System.out.println("Linear Search: NOT FOUND");
+    }
+}

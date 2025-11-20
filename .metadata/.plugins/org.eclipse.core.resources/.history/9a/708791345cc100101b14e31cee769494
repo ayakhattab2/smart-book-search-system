@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+public class Main {
+	public static void main(String[] args) {
+
+		// Initial data
+		Book[] books = { new Book("Harry Potter", "J.K. Rowling", "Fantasy"),
+				new Book("Atomic Habits", "James Clear", "Self-help"),
+				new Book("The Alchemist", "Paulo Coelho", "Fiction"), new Book("Dune", "Frank Herbert", "Sci-Fi"),
+				new Book("Inferno", "Dan Brown", "Mystery") };
+
+		System.out.println("===== BEFORE SORTING =====");
+		for (Book b : books)
+			System.out.println(b);
+
+		// Sort using Merge Sort
+		long start = System.nanoTime();
+		MergeSort.mergeSort(books, 0, books.length - 1);
+		long end = System.nanoTime();
+
+		System.out.println("\n===== AFTER SORTING (A → Z) =====");
+		for (Book b : books)
+			System.out.println(b);
+
+		System.out.println("\nMerge Sort Time: " + (end - start) + " ns");
+
+		Scanner sc = new Scanner(System.in);
+
+		System.out.print("\nEnter a book title to search: ");
+		String target = sc.nextLine();
+
+		// Binary Search
+		long t1 = System.nanoTime();
+		int binaryIndex = Search.binarySearch(books, target);
+		long t2 = System.nanoTime();
+
+		// Linear Search
+		long t3 = System.nanoTime();
+		int linearIndex = Search.linearSearch(books, target);
+		long t4 = System.nanoTime();
+
+		System.out.println("\n===== SEARCH RESULTS =====");
+
+		if (binaryIndex != -1)
+			System.out.println("Binary Search: FOUND at index " + binaryIndex + " (" + (t2 - t1) + " ns)");
+		else
+			System.out.println("Binary Search: NOT FOUND");
+
+		if (linearIndex != -1)
+			System.out.println("Linear Search: FOUND at index " + linearIndex + " (" + (t4 - t3) + " ns)");
+		else
+			System.out.println("Linear Search: NOT FOUND");
+	}
+}
